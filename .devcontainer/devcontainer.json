@@ -1,0 +1,39 @@
+{
+"name": "Nexus Web3 Dev Env (Yaman5247)",
+"image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+
+"features": {
+"ghcr.io/devcontainers/features/node:1": {
+"version": "lts"
+},
+"ghcr.io/devcontainers/features/git:1": {},
+"ghcr.io/devcontainers/features/python:1": {
+"version": "3.11"
+},
+"ghcr.io/devcontainers/features/docker-in-docker:2": {
+"version": "latest"
+}
+},
+
+"customizations": {
+"vscode": {
+"settings": {
+"terminal.integrated.defaultProfile.linux": "bash",
+"editor.formatOnSave": true,
+"files.trimTrailingWhitespace": true
+},
+"extensions": [
+"juanblanco.solidity",
+"tintinweb.solidity-visual-auditor",
+"ms-azuretools.vscode-docker",
+"esbenp.prettier-vscode",
+"dbaeumer.vscode-eslint",
+"bradlc.vscode-tailwindcss"
+]
+}
+},
+
+"postCreateCommand": "sudo apt-get update && sudo apt-get install -y git-lfs curl build-essential && git lfs install && npm install -g hardhat truffle ganache foundry-cli && npm install",
+
+"postStartCommand": "sudo service docker start || true && docker --version && git lfs version || echo 'Docker/LFS not yet available — rebuild container if needed.'"
+}
